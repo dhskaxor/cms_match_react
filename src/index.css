@@ -1,0 +1,1113 @@
+@import "tailwindcss";
+
+/* Tailwind v4 폰트 크기 오버라이드: cms_rental 컴팩트 스케일과 통일 */
+@theme {
+  --font-size-xs: 0.7rem;
+  --font-size-xs--line-height: 1rem;
+  --font-size-sm: 0.8rem;
+  --font-size-sm--line-height: 1.15rem;
+  --font-size-base: 0.9rem;
+  --font-size-base--line-height: 1.4rem;
+  --font-size-lg: 1rem;
+  --font-size-lg--line-height: 1.5rem;
+  --font-size-xl: 1.125rem;
+  --font-size-xl--line-height: 1.625rem;
+  --font-size-2xl: 1.4rem;
+  --font-size-2xl--line-height: 1.85rem;
+  --font-size-3xl: 1.85rem;
+  --font-size-3xl--line-height: 2.25rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-4xl--line-height: 2.5rem;
+}
+
+/* =============================================================================
+   CMS User Site - Design System & Theme Configuration
+   =============================================================================
+   
+   이 파일은 전체 사이트의 디자인 시스템과 테마를 정의합니다.
+   CSS 변수를 수정하여 쉽게 테마를 변경할 수 있습니다.
+   
+   목차:
+   1. COLOR TOKENS (색상 토큰)
+   2. TYPOGRAPHY TOKENS (타이포그래피)
+   3. SPACING & LAYOUT (간격 및 레이아웃)
+   4. EFFECTS (효과 - 그림자, 글로우)
+   5. TRANSITIONS (트랜지션)
+   6. BASE STYLES (기본 스타일)
+   7. UTILITIES (유틸리티 클래스)
+   8. COMPONENTS (컴포넌트 스타일)
+   9. FORM ELEMENTS (폼 요소)
+   10. TABLE STYLES (테이블 스타일)
+   11. RESPONSIVE (반응형)
+   
+============================================================================= */
+
+/* =============================================================================
+   1. COLOR TOKENS (색상 토큰)
+   =============================================================================
+   
+   Primary: 메인 강조 색상 (버튼, 링크 등)
+   Secondary: 보조 강조 색상 (그라데이션, 배지 등)
+   Accent: 추가 강조 색상
+   
+   테마 변경 시 이 섹션의 색상만 수정하면 됩니다.
+============================================================================= */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────────
+     주요 브랜드 색상 (Primary Colors)
+     ※ site.css (cms_rental)와 동일한 변수명·기본값을 사용합니다.
+     ※ data-theme 속성에 따라 아래 오버라이드 블록이 적용됩니다.
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-primary: #38bdf8;
+  --color-primary-dark: #0ea5e9;
+  --color-primary-light: rgba(56, 189, 248, 0.2);
+  --color-primary-rgb: 56, 189, 248;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     보조 강조 색상 (Secondary Colors)
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-secondary: #a78bfa;
+  --color-secondary-dark: #8b5cf6;
+  --color-secondary-light: rgba(167, 139, 250, 0.18);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     시맨틱 색상 (Semantic Colors)
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     배경 색상 (Background Colors) – 다크 테마 기본값
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-bg: #111827;
+  --color-bg-secondary: #1b2533;
+  --color-bg-card: #223043;
+  --color-bg-elevated: #2a3a50;
+  --color-bg-input: #1c2736;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     텍스트 색상 (Text Colors)
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-text: #f8fafc;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #b6c2d1;
+  --color-text-dim: #8ea0b5;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     테두리 색상 (Border Colors)
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-border: #36465d;
+  --color-border-light: #465a74;
+  --color-border-focus: var(--color-primary);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     테마별 확장 색상 (Theme Utility Colors)
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-header-overlay: rgba(17, 24, 39, 0.9);
+  --color-mobile-nav-overlay: rgba(17, 24, 39, 0.94);
+  --color-danger-border-soft: rgba(239, 68, 68, 0.3);
+  --color-danger-bg-soft: rgba(239, 68, 68, 0.1);
+  --color-secondary-border-soft: rgba(167, 139, 250, 0.3);
+  --color-secondary-bg-soft: rgba(167, 139, 250, 0.12);
+  --color-surface-highlight-strong: rgba(255, 255, 255, 0.04);
+  --color-surface-highlight-soft: rgba(255, 255, 255, 0.015);
+  --color-input-inset: rgba(255, 255, 255, 0.02);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     예약/달력 전용 토큰 (Rental Theme Tokens)
+  ───────────────────────────────────────────────────────────────────────── */
+  --color-rental-calendar-sat-bg: #020617;
+  --color-rental-calendar-sun-bg: #111827;
+  --color-rental-calendar-holiday-bg: #111827;
+  --color-rental-calendar-closed-bg: #022c22;
+  --color-rental-day-note-holiday: #f87171;
+  --color-rental-day-note-closed: var(--color-text-dim);
+  --color-rental-day-price: var(--color-text-dim);
+  --color-rental-day-reservation: #8b5cf6;
+  --color-rental-slot-bg: #020617;
+  --color-rental-slot-border: #1f2937;
+  --color-rental-slot-hover-border: #6366f1;
+  --color-rental-slot-hover-ring: rgba(99, 102, 241, 0.4);
+  --color-rental-slot-disabled-bg: #111827;
+  --color-rental-slot-disabled-text: #6b7280;
+  --color-rental-slot-time-text: #e5e7eb;
+  --color-rental-slot-price-text: #9ca3af;
+  --color-rental-slot-badge-bg: #111827;
+  --color-rental-slot-badge-text: #9ca3af;
+  --color-rental-slot-selected-border: #4f46e5;
+  --color-rental-slot-selected-bg: #111827;
+  --color-rental-slot-selected-ring: rgba(79, 70, 229, 0.4);
+  --color-rental-legend-dot-bg: #e0e7ff;
+  --color-rental-legend-dot-border: #4f46e5;
+  --color-rental-input-bg: #0f172a;
+  --color-rental-input-border: #475569;
+  --color-rental-input-text: #e2e8f0;
+  --color-rental-status-requested-bg: rgba(245, 158, 11, 0.18);
+  --color-rental-status-requested-text: #fbbf24;
+  --color-rental-status-requested-border: rgba(245, 158, 11, 0.35);
+  --color-rental-status-confirmed-bg: rgba(16, 185, 129, 0.18);
+  --color-rental-status-confirmed-text: #34d399;
+  --color-rental-status-confirmed-border: rgba(16, 185, 129, 0.35);
+  --color-rental-status-rejected-bg: rgba(239, 68, 68, 0.15);
+  --color-rental-status-rejected-text: #f87171;
+  --color-rental-status-rejected-border: rgba(239, 68, 68, 0.32);
+  --color-rental-status-cancelled-bg: rgba(148, 163, 184, 0.16);
+  --color-rental-status-cancelled-text: #cbd5e1;
+  --color-rental-status-cancelled-border: rgba(148, 163, 184, 0.32);
+  --color-rental-status-unavailable-bg: rgba(148, 163, 184, 0.16);
+  --color-rental-status-unavailable-text: #9ca3af;
+  --color-rental-status-unavailable-border: rgba(148, 163, 184, 0.3);
+}
+
+/* 다크 테마 (기본값과 동일) */
+:root[data-theme="dark"] {
+  --color-header-overlay: rgba(17, 24, 39, 0.9);
+  --color-mobile-nav-overlay: rgba(17, 24, 39, 0.94);
+}
+
+/* 라이트 테마 */
+:root[data-theme="light"] {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: rgba(37, 99, 235, 0.16);
+  --color-primary-rgb: 37, 99, 235;
+  --color-secondary: #7c3aed;
+  --color-secondary-dark: #6d28d9;
+  --color-secondary-light: rgba(124, 58, 237, 0.15);
+  --color-bg: #f8fafc;
+  --color-bg-secondary: #eef2f7;
+  --color-bg-card: #ffffff;
+  --color-bg-elevated: #e2e8f0;
+  --color-bg-input: #ffffff;
+  --color-text: #0f172a;
+  --color-text-secondary: #1e293b;
+  --color-text-muted: #475569;
+  --color-text-dim: #64748b;
+  --color-border: #cbd5e1;
+  --color-border-light: #b6c3d4;
+  --color-header-overlay: rgba(248, 250, 252, 0.92);
+  --color-mobile-nav-overlay: rgba(248, 250, 252, 0.96);
+  --color-surface-highlight-strong: rgba(15, 23, 42, 0.045);
+  --color-surface-highlight-soft: rgba(15, 23, 42, 0.02);
+  --color-input-inset: rgba(15, 23, 42, 0.02);
+  --color-rental-calendar-sat-bg: #eff6ff;
+  --color-rental-calendar-sun-bg: #f8fafc;
+  --color-rental-calendar-holiday-bg: #fff1f2;
+  --color-rental-calendar-closed-bg: #ecfdf3;
+  --color-rental-day-note-holiday: #dc2626;
+  --color-rental-slot-bg: #ffffff;
+  --color-rental-slot-border: #cbd5e1;
+  --color-rental-slot-hover-border: var(--color-primary);
+  --color-rental-slot-hover-ring: rgba(var(--color-primary-rgb), 0.24);
+  --color-rental-slot-disabled-bg: #f1f5f9;
+  --color-rental-slot-disabled-text: #64748b;
+  --color-rental-slot-time-text: var(--color-text-secondary);
+  --color-rental-slot-price-text: var(--color-text-dim);
+  --color-rental-slot-badge-bg: #e2e8f0;
+  --color-rental-slot-badge-text: #475569;
+  --color-rental-slot-selected-border: var(--color-primary-dark);
+  --color-rental-slot-selected-bg: #dbeafe;
+  --color-rental-slot-selected-ring: rgba(var(--color-primary-rgb), 0.26);
+  --color-rental-legend-dot-bg: #dbeafe;
+  --color-rental-legend-dot-border: var(--color-primary-dark);
+  --color-rental-input-bg: #ffffff;
+  --color-rental-input-border: var(--color-border);
+  --color-rental-input-text: var(--color-text-secondary);
+  --color-rental-status-requested-bg: #fef3c7;
+  --color-rental-status-requested-text: #92400e;
+  --color-rental-status-requested-border: #fcd34d;
+  --color-rental-status-confirmed-bg: #dcfce7;
+  --color-rental-status-confirmed-text: #166534;
+  --color-rental-status-confirmed-border: #86efac;
+  --color-rental-status-rejected-bg: #fee2e2;
+  --color-rental-status-rejected-text: #991b1b;
+  --color-rental-status-rejected-border: #fca5a5;
+  --color-rental-status-cancelled-bg: #e2e8f0;
+  --color-rental-status-cancelled-text: #334155;
+  --color-rental-status-cancelled-border: #cbd5e1;
+  --color-rental-status-unavailable-bg: #e2e8f0;
+  --color-rental-status-unavailable-text: #475569;
+  --color-rental-status-unavailable-border: #cbd5e1;
+}
+
+/* 스카이 테마 */
+:root[data-theme="sky"] {
+  --color-primary: #0284c7;
+  --color-primary-dark: #0369a1;
+  --color-primary-light: rgba(2, 132, 199, 0.2);
+  --color-primary-rgb: 2, 132, 199;
+  --color-secondary: #6366f1;
+  --color-secondary-dark: #4f46e5;
+  --color-secondary-light: rgba(99, 102, 241, 0.18);
+  --color-bg: #ecf7ff;
+  --color-bg-secondary: #dff0ff;
+  --color-bg-card: #f6fbff;
+  --color-bg-elevated: #cfe7fb;
+  --color-bg-input: #ffffff;
+  --color-text: #0b2742;
+  --color-text-secondary: #183651;
+  --color-text-muted: #34556f;
+  --color-text-dim: #52728a;
+  --color-border: #a6c9e6;
+  --color-border-light: #8eb8da;
+  --color-header-overlay: rgba(236, 247, 255, 0.9);
+  --color-mobile-nav-overlay: rgba(236, 247, 255, 0.96);
+  --color-surface-highlight-strong: rgba(2, 132, 199, 0.08);
+  --color-surface-highlight-soft: rgba(2, 132, 199, 0.04);
+  --color-input-inset: rgba(2, 132, 199, 0.03);
+  --color-rental-calendar-sat-bg: #e6f4ff;
+  --color-rental-calendar-sun-bg: #eef8ff;
+  --color-rental-calendar-holiday-bg: #fef2f2;
+  --color-rental-calendar-closed-bg: #e8faf3;
+  --color-rental-day-note-holiday: #dc2626;
+  --color-rental-slot-bg: #ffffff;
+  --color-rental-slot-border: #a6c9e6;
+  --color-rental-slot-hover-border: var(--color-primary);
+  --color-rental-slot-hover-ring: rgba(var(--color-primary-rgb), 0.24);
+  --color-rental-slot-disabled-bg: #eaf4fd;
+  --color-rental-slot-disabled-text: #52728a;
+  --color-rental-slot-time-text: var(--color-text-secondary);
+  --color-rental-slot-price-text: var(--color-text-dim);
+  --color-rental-slot-badge-bg: #dff0ff;
+  --color-rental-slot-badge-text: #34556f;
+  --color-rental-slot-selected-border: var(--color-primary-dark);
+  --color-rental-slot-selected-bg: #d9f0ff;
+  --color-rental-slot-selected-ring: rgba(var(--color-primary-rgb), 0.3);
+  --color-rental-legend-dot-bg: #d9f0ff;
+  --color-rental-legend-dot-border: var(--color-primary-dark);
+  --color-rental-input-bg: #ffffff;
+  --color-rental-input-border: var(--color-border);
+  --color-rental-input-text: var(--color-text-secondary);
+  --color-rental-status-requested-bg: #fef3c7;
+  --color-rental-status-requested-text: #92400e;
+  --color-rental-status-requested-border: #fcd34d;
+  --color-rental-status-confirmed-bg: #dcfce7;
+  --color-rental-status-confirmed-text: #166534;
+  --color-rental-status-confirmed-border: #86efac;
+  --color-rental-status-rejected-bg: #fee2e2;
+  --color-rental-status-rejected-text: #991b1b;
+  --color-rental-status-rejected-border: #fca5a5;
+  --color-rental-status-cancelled-bg: #e2e8f0;
+  --color-rental-status-cancelled-text: #334155;
+  --color-rental-status-cancelled-border: #cbd5e1;
+  --color-rental-status-unavailable-bg: #e2e8f0;
+  --color-rental-status-unavailable-text: #475569;
+  --color-rental-status-unavailable-border: #cbd5e1;
+}
+
+/* 클래식 테마 (범용 기업형 톤) */
+:root[data-theme="classic"] {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1e40af;
+  --color-primary-light: rgba(37, 99, 235, 0.18);
+  --color-primary-rgb: 37, 99, 235;
+  --color-secondary: #334155;
+  --color-secondary-dark: #1f2937;
+  --color-secondary-light: rgba(51, 65, 85, 0.14);
+  --color-bg: #f5f7fb;
+  --color-bg-secondary: #e9eef5;
+  --color-bg-card: #ffffff;
+  --color-bg-elevated: #d9e2ec;
+  --color-bg-input: #ffffff;
+  --color-text: #111827;
+  --color-text-secondary: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-text-dim: #6b7280;
+  --color-border: #cdd5df;
+  --color-border-light: #b8c4d4;
+  --color-header-overlay: rgba(245, 247, 251, 0.94);
+  --color-mobile-nav-overlay: rgba(245, 247, 251, 0.97);
+  --color-surface-highlight-strong: rgba(17, 24, 39, 0.05);
+  --color-surface-highlight-soft: rgba(17, 24, 39, 0.02);
+  --color-input-inset: rgba(17, 24, 39, 0.02);
+  --color-rental-calendar-sat-bg: #f0f4f8;
+  --color-rental-calendar-sun-bg: #f7fafc;
+  --color-rental-calendar-holiday-bg: #fff1f2;
+  --color-rental-calendar-closed-bg: #eef6f1;
+  --color-rental-day-note-holiday: #dc2626;
+  --color-rental-slot-bg: #ffffff;
+  --color-rental-slot-border: #cdd5df;
+  --color-rental-slot-hover-border: var(--color-primary);
+  --color-rental-slot-hover-ring: rgba(var(--color-primary-rgb), 0.22);
+  --color-rental-slot-disabled-bg: #eef2f6;
+  --color-rental-slot-disabled-text: #6b7280;
+  --color-rental-slot-time-text: var(--color-text-secondary);
+  --color-rental-slot-price-text: var(--color-text-dim);
+  --color-rental-slot-badge-bg: #e5eaf0;
+  --color-rental-slot-badge-text: #4b5563;
+  --color-rental-slot-selected-border: var(--color-primary-dark);
+  --color-rental-slot-selected-bg: #dbeafe;
+  --color-rental-slot-selected-ring: rgba(var(--color-primary-rgb), 0.24);
+  --color-rental-legend-dot-bg: #dbeafe;
+  --color-rental-legend-dot-border: var(--color-primary-dark);
+  --color-rental-input-bg: #ffffff;
+  --color-rental-input-border: var(--color-border);
+  --color-rental-input-text: var(--color-text-secondary);
+  --color-rental-status-requested-bg: #fef3c7;
+  --color-rental-status-requested-text: #92400e;
+  --color-rental-status-requested-border: #fcd34d;
+  --color-rental-status-confirmed-bg: #dcfce7;
+  --color-rental-status-confirmed-text: #166534;
+  --color-rental-status-confirmed-border: #86efac;
+  --color-rental-status-rejected-bg: #fee2e2;
+  --color-rental-status-rejected-text: #991b1b;
+  --color-rental-status-rejected-border: #fca5a5;
+  --color-rental-status-cancelled-bg: #e2e8f0;
+  --color-rental-status-cancelled-text: #334155;
+  --color-rental-status-cancelled-border: #cbd5e1;
+  --color-rental-status-unavailable-bg: #e2e8f0;
+  --color-rental-status-unavailable-text: #475569;
+  --color-rental-status-unavailable-border: #cbd5e1;
+}
+
+/* =============================================================================
+   2. TYPOGRAPHY TOKENS (타이포그래피)
+   =============================================================================
+   
+   폰트 패밀리, 크기, 굵기를 정의합니다.
+============================================================================= */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────────
+     폰트 패밀리 (Font Families)
+  ───────────────────────────────────────────────────────────────────────── */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+               "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  --font-heading: var(--font-sans);   /* 제목용 폰트 (동일하게 설정) */
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     폰트 크기 (Font Sizes)
+  ───────────────────────────────────────────────────────────────────────── */
+  --font-size-xs: 0.7rem;             /* 캡션, 배지 - cms_rental 동기화 */
+  --font-size-sm: 0.8rem;             /* 보조 텍스트 - cms_rental 동기화 */
+  --font-size-base: 0.9rem;           /* 본문 기본 - cms_rental 동기화 */
+  --font-size-lg: 1rem;               /* 강조 텍스트 - cms_rental 동기화 */
+  --font-size-xl: 1.125rem;           /* 소제목 - cms_rental 동기화 */
+  --font-size-2xl: 1.4rem;            /* 섹션 제목 - cms_rental 동기화 */
+  --font-size-3xl: 1.85rem;           /* 페이지 제목 - cms_rental 동기화 */
+  --font-size-4xl: 2.25rem;           /* 히어로 제목 - cms_rental 동기화 */
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     폰트 굵기 (Font Weights)
+  ───────────────────────────────────────────────────────────────────────── */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     줄 높이 (Line Heights)
+  ───────────────────────────────────────────────────────────────────────── */
+  --line-height-tight: 1.25;          /* 제목용 */
+  --line-height-normal: 1.5;          /* 본문용 */
+  --line-height-relaxed: 1.75;        /* 읽기 편한 본문 */
+}
+
+/* =============================================================================
+   3. SPACING & LAYOUT (간격 및 레이아웃)
+============================================================================= */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────────
+     간격 스케일 (Spacing Scale)
+     - Tailwind CSS 스케일 기반
+  ───────────────────────────────────────────────────────────────────────── */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;               /* 4px */
+  --spacing-2: 0.5rem;                /* 8px */
+  --spacing-3: 0.75rem;               /* 12px */
+  --spacing-4: 1rem;                  /* 16px */
+  --spacing-5: 1.25rem;               /* 20px */
+  --spacing-6: 1.5rem;                /* 24px */
+  --spacing-8: 2rem;                  /* 32px */
+  --spacing-10: 2.5rem;               /* 40px */
+  --spacing-12: 3rem;                 /* 48px */
+  --spacing-16: 4rem;                 /* 64px */
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     레이아웃 (Layout)
+  ───────────────────────────────────────────────────────────────────────── */
+  --max-width: 1200px;                /* 콘텐츠 최대 너비 */
+  --max-width-sm: 640px;              /* 좁은 콘텐츠 */
+  --max-width-md: 768px;              /* 중간 콘텐츠 */
+  --max-width-lg: 1024px;             /* 넓은 콘텐츠 */
+  --header-height: 64px;              /* 헤더 높이 */
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     모서리 반경 (Border Radius)
+  ───────────────────────────────────────────────────────────────────────── */
+  --radius-sm: 0.25rem;               /* 4px - 작은 요소 */
+  --radius-md: 0.5rem;                /* 8px - 기본 */
+  --radius-lg: 0.75rem;               /* 12px - 카드 */
+  --radius-xl: 1rem;                  /* 16px - 큰 카드 */
+  --radius-2xl: 1.5rem;               /* 24px - 모달 */
+  --radius-full: 9999px;              /* 원형 */
+}
+
+/* =============================================================================
+   4. EFFECTS (효과)
+   =============================================================================
+   
+   그림자, 글로우 등 시각적 효과를 정의합니다.
+============================================================================= */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────────
+     그림자 (Box Shadows)
+  ───────────────────────────────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px 0 rgba(2, 6, 23, 0.22);
+  --shadow-md: 0 4px 10px -2px rgba(2, 6, 23, 0.28);
+  --shadow-lg: 0 14px 28px -8px rgba(2, 6, 23, 0.38);
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     글로우 효과 (Glow Effects)
+  ───────────────────────────────────────────────────────────────────────── */
+  --glow-primary: 0 0 16px rgba(var(--color-primary-rgb), 0.22);
+  --glow-primary-strong: 0 0 24px rgba(var(--color-primary-rgb), 0.32);
+}
+
+:root[data-theme="light"],
+:root[data-theme="classic"] {
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 6px 14px -4px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 18px 30px -10px rgba(15, 23, 42, 0.18);
+  --glow-primary: 0 0 14px rgba(var(--color-primary-rgb), 0.16);
+  --glow-primary-strong: 0 0 20px rgba(var(--color-primary-rgb), 0.24);
+}
+
+:root[data-theme="sky"] {
+  --shadow-sm: 0 1px 3px 0 rgba(2, 24, 43, 0.1);
+  --shadow-md: 0 8px 16px -5px rgba(2, 24, 43, 0.14);
+  --shadow-lg: 0 20px 32px -12px rgba(2, 24, 43, 0.2);
+  --glow-primary: 0 0 16px rgba(var(--color-primary-rgb), 0.2);
+  --glow-primary-strong: 0 0 24px rgba(var(--color-primary-rgb), 0.28);
+}
+
+/* =============================================================================
+   5. TRANSITIONS (트랜지션)
+============================================================================= */
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────────
+     트랜지션 속도 (Transition Durations)
+  ───────────────────────────────────────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+  --transition-slower: 500ms ease;
+}
+
+/* =============================================================================
+   6. BASE STYLES (기본 스타일)
+   =============================================================================
+   
+   HTML 요소의 기본 스타일을 정의합니다.
+============================================================================= */
+
+/* 기본 body 스타일 */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 선택 영역 하이라이트 */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* 스크롤바 스타일 (Webkit 브라우저) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-light);
+}
+
+/* 링크 기본 스타일 */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* =============================================================================
+   7. UTILITIES (유틸리티 클래스)
+   =============================================================================
+   
+   재사용 가능한 유틸리티 클래스들입니다.
+============================================================================= */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   포커스 링 (Focus Ring)
+   - 키보드 접근성을 위한 포커스 표시
+───────────────────────────────────────────────────────────────────────── */
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   스킵 링크 (Skip Link)
+   - 접근성을 위한 본문 바로가기 링크
+───────────────────────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 100;
+  padding: var(--spacing-2) var(--spacing-4);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  border-radius: 0 0 var(--radius-md) 0;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   그라데이션 텍스트 (Gradient Text)
+   - 제목이나 강조 텍스트에 사용
+───────────────────────────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   그리드 배경 패턴 (Grid Background)
+   - 테크니컬한 느낌의 배경 패턴
+───────────────────────────────────────────────────────────────────────── */
+.bg-grid {
+  background-image: 
+    linear-gradient(rgba(var(--color-primary-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--color-primary-rgb), 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   카드 글로우 효과 (Card Glow)
+   - 호버 시 테두리 글로우 효과
+───────────────────────────────────────────────────────────────────────── */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: -1;
+}
+
+.card-glow:hover::before {
+  opacity: 0.5;
+}
+
+/* =============================================================================
+   8. COMPONENTS (컴포넌트 스타일)
+   =============================================================================
+   
+   버튼, 카드, 배지 등 재사용 가능한 컴포넌트 스타일입니다.
+============================================================================= */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   버튼 (Buttons)
+───────────────────────────────────────────────────────────────────────── */
+
+/* Primary 버튼 - 주요 액션 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-6);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-bg);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--glow-primary);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-primary-strong);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary 버튼 - 보조 액션 */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-6);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Danger 버튼 - 삭제 등 위험한 액션 */
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  background: transparent;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--color-danger);
+}
+
+/* Ghost 버튼 - 텍스트만 있는 버튼 */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.btn-ghost:hover {
+  background: var(--color-bg-card);
+  color: var(--color-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   게시글 본문 (Prose) - 테마 대응 스타일
+   Tailwind prose/prose-invert 대신 CSS 변수 기반으로 정의
+───────────────────────────────────────────────────────────────────────── */
+.site-prose {
+  color: var(--color-text);
+  line-height: 1.75;
+}
+.site-prose h1, .site-prose h2, .site-prose h3, .site-prose h4, .site-prose h5, .site-prose h6 {
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.site-prose p { margin-bottom: 1em; }
+.site-prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.site-prose strong { color: var(--color-text); font-weight: var(--font-weight-bold); }
+.site-prose blockquote {
+  border-left: 3px solid var(--color-border);
+  padding-left: 1rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 1em 0;
+}
+.site-prose code {
+  background: var(--color-bg-elevated);
+  color: var(--color-primary);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-sm);
+  font-size: 0.875em;
+}
+.site-prose pre {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.site-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: var(--color-text);
+}
+.site-prose img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: 1em 0;
+}
+.site-prose ul, .site-prose ol { padding-left: 1.5em; margin: 0.5em 0; }
+.site-prose li { margin: 0.25em 0; }
+.site-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.site-prose th, .site-prose td {
+  border: 1px solid var(--color-border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.site-prose th {
+  background: var(--color-bg-elevated);
+  font-weight: var(--font-weight-semibold);
+}
+.site-prose hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5em 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   카드 (Cards)
+───────────────────────────────────────────────────────────────────────── */
+
+/* 기본 카드 */
+.card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* 카드 호버 효과 */
+.card-interactive {
+  transition: all var(--transition-normal);
+}
+
+.card-interactive:hover {
+  border-color: var(--color-border-light);
+  background: var(--color-bg-card);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   배지 (Badges)
+───────────────────────────────────────────────────────────────────────── */
+
+/* Primary 배지 */
+.badge-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+}
+
+/* Secondary 배지 */
+.badge-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--color-secondary-light);
+  color: var(--color-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+}
+
+/* 공지 배지 */
+.badge-notice {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-2);
+  background: rgba(var(--color-primary-rgb), 0.15);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+}
+
+/* =============================================================================
+   9. FORM ELEMENTS (폼 요소)
+   =============================================================================
+   
+   입력 필드, 체크박스, 셀렉트 등 폼 요소 스타일입니다.
+============================================================================= */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   입력 필드 (Input Fields)
+───────────────────────────────────────────────────────────────────────── */
+
+/* 기본 입력 필드 */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--color-bg-input);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-dim);
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   체크박스 (Checkboxes)
+───────────────────────────────────────────────────────────────────────── */
+
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   파일 입력 (File Input)
+───────────────────────────────────────────────────────────────────────── */
+
+input[type="file"] {
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+input[type="file"]::file-selector-button {
+  padding: var(--spacing-2) var(--spacing-3);
+  margin-right: var(--spacing-3);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: rgba(var(--color-primary-rgb), 0.25);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   라벨 (Labels)
+───────────────────────────────────────────────────────────────────────── */
+
+label {
+  display: block;
+  margin-bottom: var(--spacing-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* =============================================================================
+   10. TABLE STYLES (테이블 스타일)
+   =============================================================================
+   
+   게시판 목록 등에 사용되는 테이블 스타일입니다.
+============================================================================= */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   기본 테이블 (Base Table)
+───────────────────────────────────────────────────────────────────────── */
+
+.table-container {
+  overflow-x: auto;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* 테이블 헤더 */
+.table thead {
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+  padding: var(--spacing-3) var(--spacing-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+}
+
+/* 테이블 바디 */
+.table td {
+  padding: var(--spacing-3) var(--spacing-4);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 테이블 행 호버 */
+.table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.table tbody tr:hover {
+  background: var(--color-bg-card);
+}
+
+/* 테이블 링크 */
+.table a {
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+}
+
+.table a:hover {
+  color: var(--color-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   모바일 카드 리스트 (Mobile Card List)
+   - 테이블 대신 모바일에서 사용
+───────────────────────────────────────────────────────────────────────── */
+
+.list-card {
+  display: block;
+  padding: var(--spacing-4);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-normal);
+}
+
+.list-card:hover {
+  border-color: var(--color-primary);
+  background: var(--color-bg-card);
+}
+
+/* =============================================================================
+   11. RESPONSIVE (반응형)
+============================================================================= */
+
+/* 모바일 (max-width: 640px) */
+@media (max-width: 640px) {
+  :root {
+    --font-size-3xl: 1.5rem;
+    --font-size-4xl: 1.85rem;
+  }
+}
+
+/* 태블릿 (max-width: 768px) */
+@media (max-width: 768px) {
+  .hide-on-mobile {
+    display: none;
+  }
+}
+
+/* =============================================================================
+   끝 (End of File)
+============================================================================= */

@@ -1,0 +1,51 @@
+# CMS User React - 코딩 규칙
+
+> AI 개발 시 반드시 준수할 규칙입니다.
+> 상세 문서: `docs/CONTEXT.md`, `docs/API.md`, `docs/ARCHITECTURE.md`
+> CMS 동기화 기준: `../cms_rental/docs/CONTEXT.md`
+
+---
+
+## 1. 기본 원칙
+
+- TypeScript strict, `any` 금지
+- 컴포넌트에서 `fetch` 직접 호출 금지 (`src/apis/*` 사용)
+- 상태 직접 변경 금지
+- `var` 사용 금지
+- 필요한 주석은 한글로 작성
+
+---
+
+## 2. 구조 규칙
+
+- `pages`: 라우트
+- `components`: UI
+- `features`: 도메인 훅/비즈니스
+- `apis`: API 클라이언트
+- `types`: 요청/응답 타입
+- `utils`: sanitizer/date/format
+
+---
+
+## 3. API 규칙
+
+- Base URL: `VITE_API_BASE_URL`
+- 응답 형식: `{ success, data, error }`
+- 인증 요청은 `Authorization: Bearer` 자동 첨부
+- React Query 쿼리 키 규칙 유지
+
+---
+
+## 4. 보안/XSS
+
+- 게시글/페이지 본문은 `sanitizeHtml`로 정제
+- `dangerouslySetInnerHTML`는 정제 결과만 허용
+- cms 템플릿과 허용 태그 정책 동기화 유지
+
+---
+
+## 5. 동기화 규칙
+
+- `/site/**` 라우팅 동작을 cms와 맞춘다
+- UI/UX 변경 시 cms_rental과 동시 반영
+- 문서 변경 시 `docs/*` 현행화

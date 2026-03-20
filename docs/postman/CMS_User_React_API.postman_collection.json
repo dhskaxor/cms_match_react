@@ -1,0 +1,79 @@
+{
+  "info": {
+    "_postman_id": "cms-user-react-api-collection",
+    "name": "CMS User React API",
+    "description": "cms_user_react 화면 시나리오 기준 API 테스트 컬렉션",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8082", "type": "string" },
+    { "key": "apiBase", "value": "http://localhost:8082/api/v1", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" },
+    { "key": "refreshToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.success && body.data) {",
+                  "    pm.collectionVariables.set('accessToken', body.data.accessToken);",
+                  "    pm.collectionVariables.set('refreshToken', body.data.refreshToken);",
+                  "  }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin123!\"\n}" },
+            "url": "{{apiBase}}/auth/login"
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{apiBase}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Site",
+      "item": [
+        { "name": "Menus", "request": { "method": "GET", "url": "{{apiBase}}/public/menus" } },
+        { "name": "Page About", "request": { "method": "GET", "url": "{{apiBase}}/public/pages/about" } },
+        { "name": "Popups", "request": { "method": "GET", "url": "{{apiBase}}/public/popups" } }
+      ]
+    },
+    {
+      "name": "Public Board",
+      "item": [
+        { "name": "Boards", "request": { "method": "GET", "url": "{{apiBase}}/public/boards" } },
+        { "name": "Board Posts", "request": { "method": "GET", "url": "{{apiBase}}/public/boards/1/posts?page=1&size=10" } },
+        { "name": "Latest Posts", "request": { "method": "GET", "url": "{{apiBase}}/public/posts/latest?boardIds=1,2&size=5" } }
+      ]
+    },
+    {
+      "name": "Rental",
+      "item": [
+        { "name": "Places", "request": { "method": "GET", "url": "{{apiBase}}/public/rentals/places" } },
+        { "name": "Rooms", "request": { "method": "GET", "url": "{{apiBase}}/public/rentals/places/1/rooms" } },
+        { "name": "Calendar", "request": { "method": "GET", "url": "{{apiBase}}/public/rentals/rooms/1/calendar?placeId=1&yearMonth=2026-03" } }
+      ]
+    }
+  ]
+}
